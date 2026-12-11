@@ -1,0 +1,20 @@
+start: declaration* value
+declaration: "var" NAME ":=" value ";"
+
+?value: NUMBER        -> number
+      | STRING        -> string
+      | array
+      | dictionary
+      | reference
+
+array: "(" [value ("," value)*] ")"
+dictionary: "{" entry* "}"
+entry: NAME "=" value
+reference: "|" NAME "|"
+
+NUMBER: /\d*\.\d+/
+NAME: /[A-Z]+/
+STRING: /\[\[.*?\]\]/s
+
+%import common.WS
+%ignore WS
