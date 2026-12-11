@@ -1,5 +1,5 @@
 start: declaration* value
-declaration: "var" NAME ":=" value ";"
+declaration: _VAR NAME ":=" value ";"
 
 ?value: NUMBER        -> number
       | STRING        -> string
@@ -12,6 +12,7 @@ dictionary: "{" entry* "}"
 entry: NAME "=" value
 reference: "|" NAME "|"
 
+_VAR: /var(?=\s)/
 NUMBER: /\d*\.\d+/
 NAME: /[A-Z]+/
 STRING: /\[\[.*?\]\]/s

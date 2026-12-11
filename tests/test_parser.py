@@ -36,6 +36,7 @@ class ParserTests(unittest.TestCase):
             "{A : .5}", "{A =}", "{A = .5, B = .1}",
             "(.5 .3)", "(.5,)", "[[unfinished", "|NAME",
             "var A := .5 {X = |A|}", "{X = .5} {Y = .6}",
+            "varA := .5; |A|",
         )
         for source in examples:
             with self.subTest(source=source):
